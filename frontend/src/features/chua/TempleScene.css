@@ -410,3 +410,26 @@ body.temple-fullscreen-active .chua-scene-video {
         animation: none !important;
     }
 }
+
+/* Gợi ý vuốt khi toàn màn hình, tự mờ dần. */
+.temple-fs-hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 3;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: temple-hint 5s ease forwards;
+}
+
+@keyframes temple-hint {
+    0%, 70% { opacity: 1; }
+    100% { opacity: 0; }
+}

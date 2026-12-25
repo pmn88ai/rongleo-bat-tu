@@ -20,6 +20,8 @@ const TempleSceneControls = ({ fullscreen }) => {
     if (!fullscreen.active) return null;
 
     return (
+        <>
+        <p className="temple-fs-hint" aria-hidden="true">Vuốt trái, phải để nhìn quanh</p>
         <div className="temple-fs-controls">
             <button
                 type="button"
@@ -40,6 +42,7 @@ const TempleSceneControls = ({ fullscreen }) => {
                 <span aria-hidden="true">{isPlaying ? '❚❚' : '▶'}</span>
             </button>
         </div>
+        </>
     );
 };
 

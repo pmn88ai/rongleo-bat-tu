@@ -54,6 +54,84 @@ const useTempleFullscreen = () => {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [isFallback]);
 
+    // Toàn màn hình: vuốt (hoặc kéo chuột, phím mũi tên) để nhìn sang trái, phải.
+    // Video 16:9 được phóng rộng hơn khung nhìn ít nhất 25% rồi trượt ngang.
+    useEffect(() => {
+        const scene = sceneRef.current;
+        if (!active || !scene) return undefined;
+
+        let viTri = 0.5; // 0 = sát trái, 1 = sát phải
+        let keo = null;
+        const videos = () => Array.from(scene.querySelectorAll('video'));
+
+        const ve = () => {
+            const vw = scene.clientWidth || window.innerWidth;
+            const vh = scene.clientHeight || window.innerHeight;
+            const rong = Math.max(vw * 1.25, (vh * 16) / 9);
+            const cao = (rong * 9) / 16;
+            videos().forEach((v) => {
+                Object.assign(v.style, {
+                    width: `${rong}px`,
+                    height: `${cao}px`,
+                    maxWidth: 'none',
+                    left: `${-(rong - vw) * viTri}px`,
+                    top: `${-(cao - vh) / 2}px`,
+                    right: 'auto',
+                    bottom: 'auto',
+                });
+            });
+        };
+        const dat = (x) => {
+            viTri = Math.min(1, Math.max(0, x));
+            ve();
+        };
+        const xuong = (e) => {
+            if (e.target.closest('button')) return;
+            keo = { x: e.clientX, dau: viTri };
+            scene.setPointerCapture?.(e.pointerId);
+        };
+        const di = (e) => {
+            if (!keo) return;
+            const vw = scene.clientWidth || window.innerWidth;
+            const du = (videos()[0]?.offsetWidth || vw * 1.25) - vw;
+            if (du > 0) dat(keo.dau - (e.clientX - keo.x) / du);
+        };
+        const len = () => { keo = null; };
+        const phim = (e) => {
+            if (e.key === 'ArrowLeft') dat(viTri - 0.08);
+            if (e.key === 'ArrowRight') dat(viTri + 0.08);
+        };
+
+        const cu = { pointerEvents: scene.style.pointerEvents, touchAction: scene.style.touchAction, cursor: scene.style.cursor };
+        Object.assign(scene.style, { pointerEvents: 'auto', touchAction: 'none', cursor: 'grab' });
+        scene.addEventListener('pointerdown', xuong);
+        scene.addEventListener('pointermove', di);
+        scene.addEventListener('pointerup', len);
+        scene.addEventListener('pointercancel', len);
+        window.addEventListener('keydown', phim);
+        window.addEventListener('resize', ve);
+        // Video của gian chùa có thể gắn sau, vẽ lại khi có thay đổi.
+        const theoDoi = new MutationObserver(ve);
+        theoDoi.observe(scene, { childList: true, subtree: true });
+        const henVe = setTimeout(ve, 250);
+        ve();
+
+        return () => {
+            clearTimeout(henVe);
+            theoDoi.disconnect();
+            scene.removeEventListener('pointerdown', xuong);
+            scene.removeEventListener('pointermove', di);
+            scene.removeEventListener('pointerup', len);
+            scene.removeEventListener('pointercancel', len);
+            window.removeEventListener('keydown', phim);
+            window.removeEventListener('resize', ve);
+            Object.assign(scene.style, cu);
+            videos().forEach((v) => {
+                ['width', 'height', 'maxWidth', 'left', 'top', 'right', 'bottom'].forEach((k) => { v.style[k] = ''; });
+            });
+        };
+    }, [active, isFallback]);
+
     const enter = useCallback(() => {
         const element = sceneRef.current;
         if (!element) return;
