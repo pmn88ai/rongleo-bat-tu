@@ -433,3 +433,14 @@ body.temple-fullscreen-active .chua-scene-video {
     0%, 70% { opacity: 1; }
     100% { opacity: 0; }
 }
+
+/* Ảnh rộng phủ lên video khi xem toàn màn hình; hook chỉnh cỡ và vị trí. */
+.temple-wide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+}

@@ -17,6 +17,9 @@ const ChanhDienPage = () => {
     const scene = (
         <div className="temple-scene chanh-scene" ref={fullscreen.sceneRef}>
             <TempleBackground src="/video/chanh-dien-loop-30s.mp4" />
+            {fullscreen.active && (
+                <img className="temple-wide" src="/images/chua/chanh-dien-rong.jpg" alt="" draggable={false} />
+            )}
             <TempleSceneControls fullscreen={fullscreen} />
         </div>
     );
