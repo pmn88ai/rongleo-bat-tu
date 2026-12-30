@@ -20,6 +20,18 @@ export const getRoomsByGroup = (groupId) => ROOMS.filter((room) => room.group ==
 
 export const ROOMS = [
     {
+        id: 'tongquan',
+        path: '/tong-quan',
+        group: 'la-so-menh',
+        label: 'DỄ HIỂU',
+        title: 'Giảng Lá Số',
+        icon: '💬',
+        image: '/images/chua/dien-bat-tu.jpg',
+        accent: '#fbbf24',
+        glow: 'rgba(251, 191, 36, 0.28)',
+        desc: 'Giảng lá số bằng tiếng thường: tiền bạc, gia đình, hậu vận.'
+    },
+    {
         id: 'laso',
         path: '/laso',
         group: 'la-so-menh',

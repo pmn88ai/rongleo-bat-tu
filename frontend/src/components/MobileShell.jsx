@@ -167,8 +167,8 @@ const BottomNav = ({ onClearData }) => {
 
   // Left items
   const leftTabs = [
+    { id: 'overview', path: '/tong-quan', label: 'DỄ HIỂU', icon: '💬' },
     { id: 'chart', path: '/laso', label: 'LÁ SỐ', icon: '🎨' },
-    { id: 'matrix', path: '/phantich', label: 'PHÂN TÍCH', icon: '⚙️' },
   ];
 
   // Right items

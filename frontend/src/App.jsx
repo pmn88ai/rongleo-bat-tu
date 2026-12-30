@@ -39,6 +39,7 @@ import { AuthProvider } from './context/AuthContext';
 import { MenhProfileProvider, useMenhProfile, profileSignature } from './context/MenhProfileContext';
 import { MusicPlayerProvider } from './context/MusicPlayerContext';
 import MusicPlayer from './components/MusicPlayer';
+import TongQuanPage from './features/TongQuan/TongQuanPage';
 import { getRoomByPath } from './config/rooms';
 
 // Hồ sơ mệnh Page — chính là form nhập bát tự hiện tại, lưu một lần dùng chung.
@@ -46,7 +47,7 @@ const ProfilePage = ({ onAnalyze, loading }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { profile, saveProfile } = useMenhProfile();
-  const next = searchParams.get('next') || '/tra-cuu';
+  const next = searchParams.get('next') || '/tong-quan';
 
   const handleSave = async (params) => {
     // Tên để trống trên form thì giữ nguyên tên cũ trong hồ sơ đã lưu.
@@ -67,6 +68,10 @@ const ChartPage = ({ data, isMobile }) => {
   return (
     <div className="tab-pane fade-in chart-page">
       <NpcMemory npcId="can_chi" />
+
+      <Link to="/tong-quan" className="premium-button" style={{ display: 'block', textAlign: 'center', marginBottom: 12 }}>
+        Đọc không hiểu? Bấm xem giảng dễ hiểu
+      </Link>
 
       <div className="chart-actions-bar">
         <div style={{ display: 'flex', gap: '8px' }}>
@@ -126,7 +131,7 @@ const AppContent = () => {
   const urlHasBirthParams = !!(searchParams.get('year') && searchParams.get('month') && searchParams.get('day'));
   const hasData = data !== null;
   const isRecovering = !hasData && urlHasBirthParams;
-  const needsChart = ['/laso', '/phantich', '/vanhan', '/dientich'].includes(location.pathname);
+  const needsChart = ['/tong-quan', '/laso', '/phantich', '/vanhan', '/dientich'].includes(location.pathname);
 
   // Hồ sơ mệnh là nguồn duy nhất: tự dựng lá số một lần cho các mục cần dữ liệu.
   useEffect(() => {
@@ -233,6 +238,9 @@ const AppContent = () => {
             {/* Hồ sơ mệnh — nhập một lần */}
             <Route path="/ho-so-menh" element={<ProfilePage onAnalyze={analyze} loading={loading} />} />
             <Route path="/tra-cuu" element={<TraCuuPage />} />
+
+            {/* Giảng lá số bằng tiếng thường */}
+            <Route path="/tong-quan" element={renderDataPage(TongQuanPage, { data })} />
 
             {/* Chart page */}
             <Route path="/laso" element={renderDataPage(ChartPage, { data, isMobile })} />

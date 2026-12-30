@@ -1,0 +1,13 @@
+.tq { max-width: 760px; margin: 0 auto; padding-bottom: 90px; text-align: left; }
+.tq-the { padding: 18px 16px; margin-bottom: 14px; }
+.tq-the h2 { margin: 4px 0; font-size: 1.5rem; }
+.tq-the h3 { margin: 0 0 10px; color: var(--accent-gold, #d4af37); font-size: 1.15rem; }
+.tq-the p { margin: 0 0 9px; font-size: 1.05rem; line-height: 1.65; }
+.tq .tq-nho { font-size: 0.9rem; opacity: 0.75; }
+.tq .tq-tom { font-size: 1.15rem; margin-top: 12px; }
+.tq-nut { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 10px; }
+.tq-link { color: var(--accent-gold, #d4af37); text-decoration: underline; }
+.tq-chang { border-left: 4px solid; padding: 2px 0 2px 12px; margin-bottom: 14px; }
+.tq-chang p { margin: 0 0 4px; }
+.tq-dang { background: rgba(212, 175, 55, 0.12); border-radius: 0 10px 10px 0; padding: 8px 8px 8px 12px; }
+.tq-cuoi { text-align: center; padding: 0 16px; }
